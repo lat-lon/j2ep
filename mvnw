@@ -34,15 +34,6 @@
 set -euf
 [ "${MVNW_VERBOSE-}" != debug ] || set -x
 
-# Default to JDK 11 for this project (macOS/java_home). Set MVNW_SKIP_JDK11=1 to keep the existing JAVA_HOME.
-if [ "${MVNW_SKIP_JDK11-}" != "1" ] && [ -x /usr/libexec/java_home ]; then
-  _jdk11_home="$(/usr/libexec/java_home -v 11 2>/dev/null || true)"
-  if [ -n "${_jdk11_home}" ]; then
-    JAVA_HOME="${_jdk11_home}"
-    export JAVA_HOME
-  fi
-fi
-
 # OS specific support.
 native_path() { printf %s\\n "$1"; }
 case "$(uname)" in
